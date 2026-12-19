@@ -13,7 +13,18 @@ TEXT = (
 )
 
 
+def check_line(line):
+    # Twenty words exactly: enough room for the nodding,
+    # none left over once the closed laptop appears.
+    words = line.split()
+    assert len(words) == 20
+    assert words[-1] == "closed."
+    assert "nodded" in words
+    return line
+
+
 def main():
+    check_line(TEXT)
     assert "\n" not in TEXT and len(TEXT.split()) <= 20, TEXT
     out = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(out, exist_ok=True)
